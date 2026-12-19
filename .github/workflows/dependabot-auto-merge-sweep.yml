@@ -3,18 +3,17 @@ name: Dependabot auto-merge sweep
 # Thin caller: real logic lives in dcyfr-labs/.github.
 #
 # WHY THIS EXISTS. PR mode (dependabot-auto-merge.yml) only fires on
-# `opened | synchronize | reopened`. It WITHHOLDS a bump by exiting SUCCESS with
-# just a `::notice::`, and nothing re-examines that PR afterwards. This sweep
-# re-runs the withheld runs so they merge once they become eligible.
+# `opened | synchronize | reopened`. The supply-chain cooldown WITHHOLDS a bump
+# by exiting SUCCESS with just a `::notice::`, so a PR withheld on day 0 is
+# never re-examined on day 8 when the cooldown expires - the job was green, the
+# PR is mergeable, and nothing is watching. This sweep re-runs those withheld
+# runs so the cooldown clears itself.
 #
-# ⚠️ ON THIS REPO SWEEP MERGES ALMOST EVERY PATCH/MINOR BUMP.
-# The default branch has no required checks: this repo has no ruleset and no
-# classic branch protection (checked 2026-10-02).
-# With no required checks, native auto-merge would merge a PR at once, before
-# CI starts (dcyfr-labs/dcyfr-labs#957 to #965, 2026-10-02). So PR mode merges
-# only when every check has already finished green, and otherwise withholds
-# until CI is done. Delete this file and every such PR strands, green and
-# mergeable, with no failing check to notice.
+# The default branch's "main protection" ruleset requires lint, typecheck,
+# build, Semgrep and Analyze (javascript-typescript), so PR mode arms native
+# auto-merge and GitHub holds the merge until those pass. If the ruleset ever
+# stops requiring checks, PR mode falls back to merging only on finished green
+# CI and withholds otherwise; this sweep is then what merges those PRs.
 #
 # ⚠️ ALL THREE permissions below are required by the reusable workflow's caller
 # contract; `actions: write` is the one `gh run rerun` needs. A caller granting
