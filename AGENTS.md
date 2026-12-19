@@ -64,7 +64,7 @@ There is no `.env.example`. These are the names the code reads; all are optional
 - `visual-regression.yml`: runs on Vercel preview `deployment_status` or dispatch (`base_url`, `update_baselines`); contrast spec, then snapshots (Node 22).
 - `export-nexus.yml`: the weekly content sync described above.
 - `codeql.yml`, `semgrep.yml`: weekly (Monday 09:00 UTC), PRs and pushes to `main`; Semgrep needs `SEMGREP_APP_TOKEN`. The Dependabot auto-merge workflows handle dependency PRs.
-- `.github/dependabot.yml`: weekly (Monday) npm and GitHub Actions version updates; minor and patch grouped, each major in its own PR, 7-day cooldown.
+- `.github/dependabot.yml`: weekly (Monday) npm and GitHub Actions version updates; minor and patch grouped, 7-day cooldown; major version updates held for now by an `ignore` block (security updates still open).
 
 The `main protection` ruleset requires the `lint`, `typecheck`, `build`, `Semgrep` and `Analyze (javascript-typescript)` checks. There is no classic branch protection.
 
