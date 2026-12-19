@@ -20,16 +20,12 @@ function SearchResults() {
   const initialQ = searchParams.get('q') ?? '';
   const [query, setQuery] = useState(initialQ);
   const [debouncedQuery, setDebouncedQuery] = useState(initialQ);
-  const [isPending, setIsPending] = useState(false);
 
   // Debounce: isPending true while typing, settles 300ms after last keystroke
+  const isPending = query !== debouncedQuery;
   useEffect(() => {
     if (query === debouncedQuery) return;
-    setIsPending(true);
-    const handle = setTimeout(() => {
-      setDebouncedQuery(query);
-      setIsPending(false);
-    }, DEBOUNCE_MS);
+    const handle = setTimeout(() => setDebouncedQuery(query), DEBOUNCE_MS);
     return () => clearTimeout(handle);
   }, [query, debouncedQuery]);
 
